@@ -16,7 +16,16 @@ class AuthenticatedSessionController extends Controller
      */
     public function create(): View
     {
-        return view('auth.login');
+        return view('auth.login', [
+            'demoUsers' => app()->environment('production') ? collect() : collect([
+                ['role' => 'Administrator', 'email' => 'admin@apex.test'],
+                ['role' => 'Sales manager', 'email' => 'sales@apex.test'],
+                ['role' => 'Designer', 'email' => 'designer@apex.test'],
+                ['role' => 'Craftsman', 'email' => 'craftsman@apex.test'],
+                ['role' => 'Accountant', 'email' => 'accounts@apex.test'],
+                ['role' => 'Client', 'email' => 'client@apex.test'],
+            ]),
+        ]);
     }
 
     /**

@@ -169,6 +169,19 @@
         <p class="small text-muted mb-0">Clients sign in here too, with the email your account manager registered. You will land in your client portal.</p>
         <p class="text-muted small-2 mt-5 mb-0">Access is limited to your role. Activity is logged.</p>
     </form>
+
+    <?php if($demoUsers->isNotEmpty()): ?>
+        <div class="divider">Demo users</div>
+        <p class="small text-muted mb-2">For demoing this project. Password for every account below is <b class="mono">password</b>.</p>
+        <ul class="list-unstyled small mb-0">
+            <?php $__currentLoopData = $demoUsers; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $demo): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
+                <li class="d-flex justify-content-between py-1">
+                    <span class="text-muted"><?php echo e($demo['role']); ?></span>
+                    <span class="mono"><?php echo e($demo['email']); ?></span>
+                </li>
+            <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
+        </ul>
+    <?php endif; ?>
  <?php echo $__env->renderComponent(); ?>
 <?php endif; ?>
 <?php if (isset($__attributesOriginal69dc84650370d1d4dc1b42d016d7226b)): ?>

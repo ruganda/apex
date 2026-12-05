@@ -27,4 +27,17 @@
         <p class="small text-muted mb-0">Clients sign in here too, with the email your account manager registered. You will land in your client portal.</p>
         <p class="text-muted small-2 mt-5 mb-0">Access is limited to your role. Activity is logged.</p>
     </form>
+
+    @if ($demoUsers->isNotEmpty())
+        <div class="divider">Demo users</div>
+        <p class="small text-muted mb-2">For demoing this project. Password for every account below is <b class="mono">password</b>.</p>
+        <ul class="list-unstyled small mb-0">
+            @foreach ($demoUsers as $demo)
+                <li class="d-flex justify-content-between py-1">
+                    <span class="text-muted">{{ $demo['role'] }}</span>
+                    <span class="mono">{{ $demo['email'] }}</span>
+                </li>
+            @endforeach
+        </ul>
+    @endif
 </x-guest-layout>
