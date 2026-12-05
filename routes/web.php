@@ -24,13 +24,6 @@ $perm = fn (P ...$p) => 'permission:'.implode('|', array_map(fn (P $x) => $x->va
 
 Route::get('/', fn () => auth()->check() ? redirect()->route('home') : view('home'))->name('welcome');
 
-if (app()->environment('local')) {
-    Route::get('/_devshot/{email}', function (string $email) {
-        auth()->login(\App\Models\User::where('email', $email)->firstOrFail());
-        return redirect(request()->query('to', '/home'));
-    });
-}
-
 Route::middleware(['auth', 'active'])->group(function () use ($perm) {
     // Sends each role to its own starting page.
     Route::get('/home', fn () => redirect()->route(auth()->user()->homeRoute()))->name('home');
